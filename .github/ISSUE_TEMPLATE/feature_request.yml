@@ -1,0 +1,10 @@
+name: Feature Request
+description: Propose a new audit rule, output format, or CLI flag
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Use Case
+    validations:
+      required: true
