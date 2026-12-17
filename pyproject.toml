@@ -1,14 +1,40 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "har-traffic-analyzer"
-version = "1.0.0"
-description = "HTTP Archive (.har) latency waterfall analyzer, slowest asset identifier & cache auditor"
+version = "1.1.0"
+description = "HTTP Archive (HAR 1.2) latency waterfall analyzer, asset compression/caching auditor, and CI performance budget gate"
 readme = "README.md"
-requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Geno Joshua", email = "133131809+GenoJ83@users.noreply.github.com" }]
+requires-python = ">=3.10"
+keywords = ["har", "http", "web-performance", "waterfall", "cli", "devtools"]
 dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4.0", "pytest-cov>=4.1.0", "ruff>=0.6.0", "mypy>=1.10.0"]
 
 [project.scripts]
 har-analyze = "src.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+check_untyped_defs = true
